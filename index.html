@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Strategist Brief — Ultima Peak</title>
+<style>
+  :root {
+    --bg: #0B0C0F;
+    --surface: #13141A;
+    --surface2: #1A1C24;
+    --border: #24262F;
+    --gold: #D4A843;
+    --gold-dim: rgba(212,168,67,0.12);
+    --gold-border: rgba(212,168,67,0.25);
+    --green: #22C55E;
+    --green-dim: rgba(34,197,94,0.1);
+    --yellow: #EAB308;
+    --yellow-dim: rgba(234,179,8,0.1);
+    --gray: #6B7280;
+    --gray-dim: rgba(107,114,128,0.1);
+    --text: #F0F0F0;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,12,15,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 52px;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  nav a:hover { color: var(--text); background: var(--surface2); }
+
+  .nav-brand {
+    color: var(--gold) !important;
+    font-weight: 700;
+    font-size: 14px !important;
+    margin-right: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-divider { width: 1px; height: 20px; background: var(--border); margin: 0 8px; }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 60px 40px 100px; }
+
+  /* HEADER */
+  .hero {
+    text-align: center;
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    color: var(--text-secondary);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-sub span { display: flex; align-items: center; gap: 6px; }
+
+  .dot { width: 4px; height: 4px; background: var(--border); border-radius: 50%; }
+
+  /* SECTIONS */
+  section { margin-bottom: 64px; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  p { color: var(--text-secondary); margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* QUOTE BLOCK */
+  .quote {
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    background: var(--gold-dim);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+
+  .card:last-child { margin-bottom: 0; }
+
+  /* MODEL CARDS */
+  .models { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+
+  .model-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .model-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .model-header-left { display: flex; align-items: center; gap: 14px; }
+
+  .model-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,0.4); }
+  .dot-yellow { background: var(--yellow); box-shadow: 0 0 8px rgba(234,179,8,0.4); }
+  .dot-gray { background: #6B7280; }
+
+  .model-title { font-weight: 700; font-size: 16px; }
+  .model-subtitle { color: var(--text-muted); font-size: 13px; margin-top: 1px; }
+
+  .model-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+  .badge-yellow { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(234,179,8,0.2); }
+  .badge-gray { background: var(--gray-dim); color: var(--gray); border: 1px solid rgba(107,114,128,0.2); }
+
+  .model-body { padding: 24px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .model-stats { display: flex; flex-direction: column; gap: 14px; }
+
+  .stat-row { display: flex; flex-direction: column; gap: 2px; }
+  .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .stat-value { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  .model-math {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    align-self: start;
+  }
+
+  .math-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+
+  .math-row { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+  .math-row:last-child { margin-bottom: 0; }
+  .math-row strong { color: var(--gold); }
+
+  /* INFO CARD */
+  .info-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+
+  .info-card.gold-tint { border-color: var(--gold-border); background: var(--gold-dim); }
+
+  /* RULES LIST */
+  .rules-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+
+  .rules-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .rules-list li::before {
+    content: '—';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* WOW LINES */
+  .wow-primary {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+
+  .wow-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-badge {
+    background: var(--gold);
+    color: #0B0C0F;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 100px;
+  }
+
+  .wow-text {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .wow-secondary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 28px;
+  }
+
+  /* DM CARDS */
+  .dm-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .dm-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+  }
+
+  .dm-label { font-size: 12px; font-weight: 700; color: var(--text); }
+  .dm-note { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+  .dm-body {
+    padding: 22px 24px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    white-space: pre-line;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dm-body .highlight { color: var(--text); }
+
+  .dm-rules {
+    padding: 14px 24px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .dm-rule-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dm-rule-tag::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* LOOM SECTIONS */
+  .loom-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .loom-block:last-child { margin-bottom: 0; }
+
+  .loom-time {
+    padding: 12px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .loom-content {
+    padding: 18px 20px;
+    font-size: 14px;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* CALL FRAMEWORK */
+  .call-phase {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .call-phase:last-child { margin-bottom: 0; }
+
+  .phase-time {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: center;
+    min-width: 72px;
+  }
+
+  .phase-content { flex: 1; }
+  .phase-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+
+  .phase-quote {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text);
+    margin: 8px 0;
+    border-left: 2px solid var(--gold);
+  }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+  .checklist li::before { content: '→'; color: var(--gold); flex-shrink: 0; font-weight: 700; }
+
+  /* QUICK REF */
+  .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .ref-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .ref-card-header {
+    padding: 12px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .ref-rows { padding: 4px 0; }
+
+  .ref-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .ref-row:last-child { border-bottom: none; }
+  .ref-key { color: var(--text-muted); }
+  .ref-val { color: var(--text); font-weight: 600; text-align: right; }
+  .ref-val.gold { color: var(--gold); }
+
+  /* PIPELINE */
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .pipe-stage {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .pipe-stage.active { border-color: var(--gold-border); color: var(--gold); background: var(--gold-dim); }
+
+  /* TAG TABLE */
+  .tag-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tag-table th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .tag-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .tag-table tr:last-child td { border-bottom: none; }
+  .tag-table td:first-child { font-weight: 700; color: var(--text); white-space: nowrap; }
+
+  /* OBJECTION CARD */
+  .objection-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .obj-q {
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .obj-q span { color: var(--text-muted); font-size: 12px; font-weight: 400; margin-left: 8px; }
+
+  .obj-a {
+    padding: 18px 20px;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    border-left: 3px solid var(--gold);
+  }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+  /* ── TIER DIAGRAM ── */
+  .tier-diagram { margin-top: 8px; }
+
+  .upside-bar {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .upside-bar-icon { font-size: 16px; }
+
+  .tier-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    overflow: hidden;
+  }
+
+  .tier-box {
+    padding: 24px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .tier-box.ft { border-left: 3px solid var(--green); }
+  .tier-box.pt { border-left: 3px solid var(--yellow); }
+  .tier-box.pb { border-left: 3px solid var(--gray); }
+
+  .tier-status-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    display: inline-block; margin-right: 8px;
+  }
+
+  .tier-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tier-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .tier-base-amount {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .tier-base-label { font-size: 12px; color: var(--text-muted); margin-top: -8px; }
+
+  .tier-divider { height: 1px; background: var(--border); }
+
+  .tier-row { display: flex; flex-direction: column; gap: 2px; }
+  .tier-row-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+  .tier-row-val { font-size: 13px; color: var(--text-secondary); }
+
+  .tier-badge {
+    margin-top: auto;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    align-self: flex-start;
+  }
+
+  .tier-arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 4px;
+    gap: 6px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    background: var(--surface2);
+    min-width: 64px;
+  }
+
+  .arrow-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--border), var(--gold-border), var(--border));
+  }
+
+  .arrow-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  .arrow-head { color: var(--gold); font-size: 14px; }
+
+  /* ── PIPELINE VISUAL ── */
+  .pipeline-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .pipeline-phases {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pipeline-phase {
+    padding: 16px 14px 14px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .pipeline-phase:last-child { border-right: none; }
+
+  .phase-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .phase-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .phase-stages { display: flex; flex-direction: column; gap: 5px; }
+
+  .phase-stage {
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .phase-stage.active {
+    color: var(--gold);
+    background: var(--gold-dim);
+    border-color: var(--gold-border);
+    font-weight: 600;
+  }
+
+  .phase-bar {
+    height: 3px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  .bar-blue { background: #3B82F6; }
+  .bar-indigo { background: #6366F1; }
+  .bar-yellow { background: var(--yellow); }
+  .bar-orange { background: #F97316; }
+  .bar-gold { background: var(--gold); }
+
+  .pipeline-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: none;
+  }
+
+  .pipeline-exit {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-right: 1px solid var(--border);
+  }
+
+  .pipeline-exit:last-child { border-right: none; }
+
+  .exit-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 16px; overflow-x: auto; }
+    .container { padding: 40px 20px 80px; }
+    .hero h1 { font-size: 26px; }
+    .model-body { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-brand">ULTIMA PEAK</a>
+  <div class="nav-divider"></div>
+  <a href="#offer">The Offer</a>
+  <a href="#outreach">Outreach</a>
+  <a href="#loom">Loom Script</a>
+  <a href="#call">First Call</a>
+  <a href="#ref">Quick Ref</a>
+</nav>
+
+<div class="container" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Internal Brief</div>
+    <h1>Creative Strategist<br><span>Acquisition Playbook</span></h1>
+    <div class="hero-sub">
+      <span>Ultima Peak</span>
+      <div class="dot"></div>
+      <span>Supplement Brand</span>
+      <div class="dot"></div>
+      <span>$1.2M / Month Meta Spend</span>
+      <div class="dot"></div>
+      <span>May 2026</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════ -->
+  <!-- PART 1: THE OFFER              -->
+  <!-- ═══════════════════════════════ -->
+  <section id="offer">
+    <div class="section-label">Part 01</div>
+    <h2>The Offer</h2>
+
+    <!-- WHO WE'RE LOOKING FOR -->
+    <div class="card">
+      <h3>Who We're Looking For</h3>
+      <p>Senior Creative Strategist. Currently at a DTC brand or performance agency. Managing $300k–$2M+ in monthly ad spend. Earning a fixed retainer — same number every month, regardless of how their ads perform.</p>
+      <p>Has made winning ads. Never saw a dollar of the upside. Not actively job hunting. Gets outreach weekly. Open to better — but only if the risk is low.</p>
+    </div>
+
+    <!-- THE PROBLEM -->
+    <div style="margin-top: 32px;">
+      <h3>The Problem We're Solving for Them</h3>
+      <div class="quote">
+        "I made three winning ads this quarter. The brand scaled them to $400k/month combined. My retainer didn't move."
+      </div>
+      <p>Income completely disconnected from performance. They create the asset. Someone else compounds it.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
+        <div class="info-card">
+          <div class="stat-label" style="margin-bottom: 6px;">Hidden Fear</div>
+          <div style="font-size: 14px; color: var(--text);">"I'll leave stability, actually perform, and still end up with the same ceiling."</div>
+        </div>
+        <div class="info-card" style="border-color: var(--gold-border); background: var(--gold-dim);">
+          <div class="stat-label" style="margin-bottom: 6px;">Their Dream</div>
+          <div style="font-size: 14px; color: var(--text);">Build a library of winning ads where their name means upside — something that compounds.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPSIDE MECHANISM -->
+    <div style="margin-top: 40px;">
+      <h3>The Upside Mechanism — Same Across All Models</h3>
+      <div class="info-card gold-tint" style="margin-top: 8px;">
+        <div style="font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 6px;">2.5–5% of ad spend on every winning ad they directly created</div>
+        <div style="font-size: 14px; color: var(--text-secondary);">Ad-level attribution &nbsp;·&nbsp; Active as long as the ad runs within target CPA/ROAS &nbsp;·&nbsp; Up to 50 winning ads in their pool simultaneously</div>
+      </div>
+      <p style="font-size: 13px; margin-top: 10px;">The entry point changes. The upside mechanism never does.</p>
+    </div>
+
+    <!-- THREE MODELS -->
+    <div style="margin-top: 40px;">
+      <h3>Three Entry Points</h3>
+
+      <!-- TIER DIAGRAM -->
+      <div class="tier-diagram" style="margin-top: 16px; margin-bottom: 28px;">
+        <div class="upside-bar">
+          <span class="upside-bar-icon">⬡</span>
+          SHARED UPSIDE MECHANISM &nbsp;·&nbsp; 2.5–5% of Ad Spend on Every Winning Ad &nbsp;·&nbsp; Up to 50 Active Winning Ads Simultaneously
+          <span class="upside-bar-icon">⬡</span>
+        </div>
+        <div class="tier-flow">
+
+          <!-- PROJECT-BASED -->
+          <div class="tier-box pb">
+            <div class="tier-tag"><span class="tier-status-dot" style="background:var(--gray);"></span><span style="color:var(--gray);">The Entry Point</span></div>
+            <div class="tier-name">Project-Based</div>
+            <div>
+              <div class="tier-base-amount">Per Concept</div>
+              <div class="tier-base-label">Agreed price per ad or concept pack</div>
+            </div>
+            <div class="tier-divider"></div>
+            <div class="tier-row"><div class="tier-row-label">Upside</div><div class="tier-row-val">2.5–5% on that specific ad</div></div>
+            <div class="tier-row"><div class="tier-row-label">Commitment</div><div class="tier-row-val">Zero — keep all current clients</div></div>
+            <div class="tier-row"><div class="tier-row-label">Best for</div><div class="tier-row-val">Senior candidates who want to test first</div></div>
+            <div class="tier-badge badge-gray">Zero Risk to Try</div>
+          </div>
+
+          <!-- ARROW 1 -->
+          <div class="tier-arrow-col">
+            <div class="arrow-line"></div>
+            <div class="arrow-label">If performance proves it</div>
+            <div class="arrow-head">↓</div>
+            <div class="arrow-line"></div>
+          </div>
+
+          <!-- PART-TIME -->
+          <div class="tier-box pt">
+            <div class="tier-tag"><span class="tier-status-dot" style="background:var(--yellow);"></span><span style="color:var(--yellow);">The Bridge</span></div>
+            <div class="tier-name">Part-Time</div>
+            <div>
+              <div class="tier-base-amount">$1,600<span style="font-size:14px;font-weight:500;color:var(--text-muted);">/mo</span></div>
+              <div class="tier-base-label">Base retainer + upside</div>
+            </div>
+            <div class="tier-divider"></div>
+            <div class="tier-row"><div class="tier-row-label">Upside</div><div class="tier-row-val">2.5–5% on winning ads</div></div>
+            <div class="tier-row"><div class="tier-row-label">Commitment</div><div class="tier-row-val">Agreed concept volume / week</div></div>
+            <div class="tier-row"><div class="tier-row-label">Best for</div><div class="tier-row-val">Won't leave current role yet</div></div>
+            <div class="tier-badge badge-yellow">Low Risk Entry</div>
+          </div>
+
+          <!-- ARROW 2 -->
+          <div class="tier-arrow-col">
+            <div class="arrow-line"></div>
+            <div class="arrow-label">If performance proves it</div>
+            <div class="arrow-head">↓</div>
+            <div class="arrow-line"></div>
+          </div>
+
+          <!-- FULL-TIME -->
+          <div class="tier-box ft">
+            <div class="tier-tag"><span class="tier-status-dot" style="background:var(--green);box-shadow:0 0 6px rgba(34,197,94,0.4);"></span><span style="color:var(--green);">The Goal</span></div>
+            <div class="tier-name">Full-Time</div>
+            <div>
+              <div class="tier-base-amount">$3,200<span style="font-size:14px;font-weight:500;color:var(--text-muted);">/mo</span></div>
+              <div class="tier-base-label">Base retainer + upside</div>
+            </div>
+            <div class="tier-divider"></div>
+            <div class="tier-row"><div class="tier-row-label">Upside</div><div class="tier-row-val">2.5–5% on winning ads</div></div>
+            <div class="tier-row"><div class="tier-row-label">Ownership</div><div class="tier-row-val">Ultima Peak product pod creative lead</div></div>
+            <div class="tier-row"><div class="tier-row-label">Best for</div><div class="tier-row-val">Ready to make the move</div></div>
+            <div class="tier-badge badge-green">Primary Target</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="models" style="margin-top: 16px;">
+
+        <!-- MODEL A: FULL-TIME -->
+        <div class="model-card">
+          <div class="model-header">
+            <div class="model-header-left">
+              <div class="model-dot dot-green"></div>
+              <div>
+                <div class="model-title">Model A — Full-Time</div>
+                <div class="model-subtitle">The primary goal for every candidate</div>
+              </div>
+            </div>
+            <div class="model-badge badge-green">The Goal</div>
+          </div>
+          <div class="model-body">
+            <div class="model-stats">
+              <div class="stat-row">
+                <div class="stat-label">Base Retainer</div>
+                <div class="stat-value">$3,200 / month</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Upside</div>
+                <div class="stat-value">2.5–5% on winning ads</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Pool Cap</div>
+                <div class="stat-value">50 active winning ads</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Scope</div>
+                <div class="stat-value">Own creative direction for Ultima Peak product pods</div>
+              </div>
+            </div>
+            <div class="model-math">
+              <div class="math-title">Math at Scale</div>
+              <div class="math-row">25 ads × $20k avg spend = $500k attributed</div>
+              <div class="math-row">At 2.5% → $12,500 upside + $3,200 base</div>
+              <div class="math-row">= <strong>$15,700 / month</strong></div>
+              <div style="height: 10px;"></div>
+              <div class="math-row">At 5% → $25,000 upside + $3,200 base</div>
+              <div class="math-row">= <strong>$28,200 / month</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODEL B: PART-TIME -->
+        <div class="model-card">
+          <div class="model-header">
+            <div class="model-header-left">
+              <div class="model-dot dot-yellow"></div>
+              <div>
+                <div class="model-title">Model B — Part-Time</div>
+                <div class="model-subtitle">For candidates who won't leave their current role yet</div>
+              </div>
+            </div>
+            <div class="model-badge badge-yellow">The Bridge</div>
+          </div>
+          <div class="model-body">
+            <div class="model-stats">
+              <div class="stat-row">
+                <div class="stat-label">Base Retainer</div>
+                <div class="stat-value">$1,600 / month</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Upside</div>
+                <div class="stat-value">2.5–5% on winning ads</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Pool Cap</div>
+                <div class="stat-value">50 active winning ads</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Scope</div>
+                <div class="stat-value">Agreed concept volume per week, one product pod</div>
+              </div>
+            </div>
+            <div class="model-math">
+              <div class="math-title">Math at Moderate Performance</div>
+              <div class="math-row">15 ads × $20k avg spend = $300k attributed</div>
+              <div class="math-row">At 2.5% → $7,500 upside + $1,600 base</div>
+              <div class="math-row">= <strong>$9,100 / month</strong></div>
+              <div style="height: 10px;"></div>
+              <div class="math-row">At 5% → $15,000 upside + $1,600 base</div>
+              <div class="math-row">= <strong>$16,600 / month</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODEL C: PROJECT-BASED -->
+        <div class="model-card">
+          <div class="model-header">
+            <div class="model-header-left">
+              <div class="model-dot dot-gray"></div>
+              <div>
+                <div class="model-title">Model C — Project-Based</div>
+                <div class="model-subtitle">For senior candidates who want to test before committing</div>
+              </div>
+            </div>
+            <div class="model-badge badge-gray">The Test</div>
+          </div>
+          <div class="model-body">
+            <div class="model-stats">
+              <div class="stat-row">
+                <div class="stat-label">Base</div>
+                <div class="stat-value">Agreed price per concept / ad</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Upside</div>
+                <div class="stat-value">2.5–5% on that specific ad</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Pool Cap</div>
+                <div class="stat-value">50 active winning ads</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label">Scope</div>
+                <div class="stat-value">Concept packs or product launch campaigns</div>
+              </div>
+            </div>
+            <div class="model-math">
+              <div class="math-title">The Asymmetry</div>
+              <div class="math-row">Paid for the concept upfront.</div>
+              <div class="math-row">If the ad wins → earn % of every dollar it spends. Indefinitely.</div>
+              <div style="height: 10px;"></div>
+              <div class="math-row"><strong>Zero downside. Two income streams.</strong></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- OBJECTION -->
+    <div style="margin-top: 40px;">
+      <h3>Handling "The Base Is Below Market"</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Market benchmark EU/LatAm senior CS: $4–5k fixed &nbsp;·&nbsp; Ours: $3,200 FT / $1,600 PT</p>
+      <div class="objection-card">
+        <div class="obj-q">"Your base is lower than what I'm making now." <span>— every strong candidate</span></div>
+        <div class="obj-a">"You're right, the base isn't the market rate — and that's intentional. We didn't want to pay people for showing up. We built the model to pay them for winning. The strategists who create winners here earn more than anyone on a $5k fixed. The base is the floor. The ceiling is your output."</div>
+      </div>
+    </div>
+
+    <!-- WINNER RULES -->
+    <div style="margin-top: 40px;">
+      <h3>Winner Rules & Attribution</h3>
+      <ul class="rules-list" style="margin-top: 8px;">
+        <li>Upside activates once the ad crosses the agreed spend threshold <em>(confirm internally — suggested $5k–$10k)</em></li>
+        <li>Upside continues as long as the ad is active and within target CPA / ROAS</li>
+        <li>If the ad is paused or drops below target — upside pauses with it</li>
+        <li>Attribution is locked before an ad is scaled — one concept owner per ad</li>
+        <li>Pool cap: 50 active winning ads per Creative Strategist at any given time</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <div class="divider"></div>
+
+
+  <!-- ═══════════════════════════════ -->
+  <!-- PART 2: OUTREACH               -->
+  <!-- ═══════════════════════════════ -->
+  <section id="outreach">
+    <div class="section-label">Part 02</div>
+    <h2>Outreach</h2>
+
+    <!-- WOW LINES -->
+    <h3>Opening Lines</h3>
+    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">For Loom openers and first messages. The goal: stop the scroll before you pitch anything.</p>
+
+    <div class="wow-primary">
+      <div class="wow-label">Primary <div class="score-badge">12 / 12</div></div>
+      <div class="wow-text">"You created the ad that's spending $300k/month. The brand is scaling it hard. Your invoice this month: same as last month."</div>
+    </div>
+
+    <div class="wow-secondary">
+      <div class="wow-label" style="color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;">Runner-Up — Lead with math &nbsp; <span style="background: var(--surface2); color: var(--gray); font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 100px; letter-spacing: 0; text-transform: none;">11/12</span></div>
+      <div style="font-size: 15px; font-style: italic; color: var(--text-secondary); line-height: 1.6;">"If your best ad is spending $200k/month and you're on a fixed retainer — you've left between $5k and $10k on the table. This month alone."</div>
+    </div>
+
+    <!-- DM RULES -->
+    <div class="info-card" style="margin: 28px 0 20px;">
+      <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;">Rules for Every DM</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="dm-rule-tag" style="font-size: 13px; color: var(--text-secondary);">Line 1 only is personalized — rest scales</div>
+        <div class="dm-rule-tag" style="font-size: 13px; color: var(--text-secondary);">One sentence on upside — rest is in Loom</div>
+        <div class="dm-rule-tag" style="font-size: 13px; color: var(--text-secondary);">FT is the goal, but respect the risk they're taking</div>
+        <div class="dm-rule-tag" style="font-size: 13px; color: var(--text-secondary);">Their language: angles, hooks, winning concept, brief</div>
+      </div>
+    </div>
+
+    <!-- DMs -->
+    <div class="dm-card">
+      <div class="dm-header">
+        <div class="dm-label">DM 01 — Cold / Standard</div>
+        <div class="dm-note">Works for most senior CS profiles</div>
+      </div>
+      <div class="dm-body">Hey <span class="highlight">[First Name]</span>,
+
+Came across your work — the angles you've been putting out for <span class="highlight">[Brand / in the [niche] space]</span> are solid.
+
+I'm recruiting a senior Creative Strategist for Ultima Peak, a supplement brand running $1.2M/month on Meta. We're ideally looking for someone full-time, though I also get that's a big step when you're already in a good setup — so I'm genuinely open to hearing where you're at.
+
+There's a performance component to the model that I think will make sense once you see it — I recorded a short Loom that explains it better than I can in a message.
+
+Worth a watch?
+
+<span class="highlight">[Name]</span></div>
+      <div class="dm-rules">
+        <div class="dm-rule-tag">Human</div>
+        <div class="dm-rule-tag">Scalable</div>
+        <div class="dm-rule-tag">FT acknowledged</div>
+        <div class="dm-rule-tag">Upside teased, not explained</div>
+        <div class="dm-rule-tag">Loom as next step</div>
+      </div>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-header">
+        <div class="dm-label">DM 02 — Cold / Opens with the Problem</div>
+        <div class="dm-note">For candidates clearly executing well but hitting a ceiling</div>
+      </div>
+      <div class="dm-body">Hey <span class="highlight">[First Name]</span>,
+
+Quick one — how's the retainer looking compared to what your best-performing ads are generating right now?
+
+I'm asking because I'm recruiting for Ultima Peak (supplement brand, $1.2M/month on Meta) and we built something specifically for Creative Strategists who are tired of making winners and not seeing the upside.
+
+Full-time is what we're after, but I know that's a real decision — not something you rush. Recorded a Loom with the full picture if you're open to 90 seconds.
+
+<span class="highlight">[Name]</span></div>
+      <div class="dm-rules">
+        <div class="dm-rule-tag">Opens with their pain</div>
+        <div class="dm-rule-tag">No hard pitch</div>
+        <div class="dm-rule-tag">FT goal stated, risk acknowledged</div>
+        <div class="dm-rule-tag">Loom as next step</div>
+      </div>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-header">
+        <div class="dm-label">DM 03 — Warm Follow-Up</div>
+        <div class="dm-note">Second touch, 5–7 days after no reply</div>
+      </div>
+      <div class="dm-body">Hey <span class="highlight">[First Name]</span>,
+
+Following up — not to pressure, just didn't want this to get buried.
+
+If now isn't the right time, no problem at all. And if you know someone in the supplement or performance space who'd be a strong fit, I'd genuinely appreciate a name.
+
+Loom's still there if you're curious about the model.
+
+<span class="highlight">[Name]</span></div>
+      <div class="dm-rules">
+        <div class="dm-rule-tag">No pressure</div>
+        <div class="dm-rule-tag">Referral ask built in</div>
+        <div class="dm-rule-tag">Leaves door open</div>
+      </div>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-header">
+        <div class="dm-label">DM 04 — Referral Ask</div>
+        <div class="dm-note">For strong CS who isn't available but might know someone</div>
+      </div>
+      <div class="dm-body">Hey <span class="highlight">[First Name]</span>,
+
+I know you're probably not looking right now — and that's completely fine.
+
+We're building the creative team at Ultima Peak (supplement brand, $1.2M/month on Meta) and looking for a senior Creative Strategist. Full-time ideally, though we're open about the entry point.
+
+Anyone come to mind who's been killing it with hooks and angles in the DTC or supplement space? Would genuinely appreciate the intro.
+
+<span class="highlight">[Name]</span></div>
+      <div class="dm-rules">
+        <div class="dm-rule-tag">Zero pressure</div>
+        <div class="dm-rule-tag">Builds network</div>
+        <div class="dm-rule-tag">Uses their language</div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="divider"></div>
+
+
+  <!-- ═══════════════════════════════ -->
+  <!-- PART 3: LOOM SCRIPT            -->
+  <!-- ═══════════════════════════════ -->
+  <section id="loom">
+    <div class="section-label">Part 03</div>
+    <h2>Loom Script</h2>
+    <p style="margin-bottom: 24px;">90 seconds. No fluff. Open with their problem — not your name.</p>
+
+    <div class="loom-block">
+      <div class="loom-time">0–10s &nbsp;·&nbsp; Open with the problem, not an intro</div>
+      <div class="loom-content">"Quick question before I introduce myself — do you have an ad running right now that's spending serious money every month? Because if you do and you're on a fixed retainer, I already know what I want to tell you."</div>
+    </div>
+
+    <div class="loom-block">
+      <div class="loom-time">10–25s &nbsp;·&nbsp; Name the pain in their words</div>
+      <div class="loom-content">"You built the angle. You wrote the hook. You briefed the editor. The brand scaled it. And your invoice this month looks identical to the month before it was spending anything."</div>
+    </div>
+
+    <div class="loom-block">
+      <div class="loom-time">25–45s &nbsp;·&nbsp; The brand + the model</div>
+      <div class="loom-content">"I'm Bogdan, I recruit for Ultima Peak — supplement brand running $1.2M/month on Meta right now. We built the model differently: for every concept you create that becomes a winning ad, you earn a percentage of the spend attached to that specific ad. Not total brand spend. Your ad. Your upside. As long as it runs."</div>
+    </div>
+
+    <div class="loom-block">
+      <div class="loom-time">45–65s &nbsp;·&nbsp; The math + the entry point</div>
+      <div class="loom-content">"If you have 15 winning ads in your pool carrying $300k of monthly spend, that's $7,500 to $15,000/month in upside — on top of a base. And you don't have to walk away from your current setup to start. We can begin part-time or project-based, and move to full-time when the timing makes sense for you."</div>
+    </div>
+
+    <div class="loom-block">
+      <div class="loom-time">65–90s &nbsp;·&nbsp; Soft CTA</div>
+      <div class="loom-content">"Link below to grab 20 minutes. I'll show you the real spend in the ads manager so you know this is exactly what I'm describing. No pitch — just the model and the math, and you tell me if it makes sense."</div>
+    </div>
+  </section>
+
+
+  <div class="divider"></div>
+
+
+  <!-- ═══════════════════════════════ -->
+  <!-- PART 4: FIRST CALL             -->
+  <!-- ═══════════════════════════════ -->
+  <section id="call">
+    <div class="section-label">Part 04</div>
+    <h2>First Call Framework</h2>
+    <p style="margin-bottom: 28px;">Two jobs, one 20-minute call: qualify the candidate <em>and</em> sell the opportunity.</p>
+
+    <div class="call-phase">
+      <div class="phase-time">2 min<br><span style="font-size: 10px; font-weight: 400; color: var(--text-muted);">Open</span></div>
+      <div class="phase-content">
+        <div class="phase-title">Let Them Talk First</div>
+        <div class="phase-quote">"Tell me about your current setup — what are you working on, what's the monthly spend you're managing?"</div>
+        <p style="font-size: 13px; margin-top: 8px;">Listen for: spend size, how they describe their work, whether they've made winning ads they didn't profit from.</p>
+      </div>
+    </div>
+
+    <div class="call-phase">
+      <div class="phase-time">8 min<br><span style="font-size: 10px; font-weight: 400; color: var(--text-muted);">Qualify</span></div>
+      <div class="phase-content">
+        <div class="phase-title">Qualification Questions</div>
+        <ul class="checklist" style="margin-top: 8px;">
+          <li>What's the longest campaign you've had running — and where did you put the most spend?</li>
+          <li>Walk me through how you'd approach a new product in the men's supplement space. What's the first angle direction you'd test?</li>
+          <li>What does your current availability look like — exclusively committed or is there flexibility?</li>
+          <li>Have you worked brand-side before, or mostly agency / freelance?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="call-phase">
+      <div class="phase-time">7 min<br><span style="font-size: 10px; font-weight: 400; color: var(--text-muted);">Sell</span></div>
+      <div class="phase-content">
+        <div class="phase-title">The Sell</div>
+        <ul class="checklist" style="margin-top: 8px;">
+          <li>Pull up the ads manager — show real $1.2M/month spend live or via screenshot</li>
+          <li>Explain Ultima Peak: Shilajit & performance supplements, men's energy/vitality niche, scaling hard on Meta</li>
+          <li>Walk through the model: ad-level upside, their %, pool cap of 50 ads</li>
+          <li>Do the math using the numbers they just gave you about their current setup</li>
+          <li>Present their most likely entry point based on the conversation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="call-phase">
+      <div class="phase-time">3 min<br><span style="font-size: 10px; font-weight: 400; color: var(--text-muted);">Close</span></div>
+      <div class="phase-content">
+        <div class="phase-title">Close with a Clear Next Step</div>
+        <div class="phase-quote">"Based on what you told me, the entry that makes most sense for you is [Model A / B / C]. Next step: send me 3 concept directions for a men's energy supplement. I'll review within 48 hours. If we're aligned, we move."</div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="divider"></div>
+
+
+  <!-- ═══════════════════════════════ -->
+  <!-- PART 5: QUICK REFERENCE        -->
+  <!-- ═══════════════════════════════ -->
+  <section id="ref">
+    <div class="section-label">Part 05</div>
+    <h2>Quick Reference</h2>
+
+    <div class="ref-grid" style="margin-bottom: 24px;">
+
+      <div class="ref-card">
+        <div class="ref-card-header">Numbers to Know Cold</div>
+        <div class="ref-rows">
+          <div class="ref-row"><div class="ref-key">Monthly spend</div><div class="ref-val gold">$1.2M</div></div>
+          <div class="ref-row"><div class="ref-key">Full-time base</div><div class="ref-val">$3,200 / mo</div></div>
+          <div class="ref-row"><div class="ref-key">Part-time base</div><div class="ref-val">$1,600 / mo</div></div>
+          <div class="ref-row"><div class="ref-key">Project-based</div><div class="ref-val">Price per concept</div></div>
+          <div class="ref-row"><div class="ref-key">Upside</div><div class="ref-val gold">2.5–5%</div></div>
+          <div class="ref-row"><div class="ref-key">Pool cap</div><div class="ref-val">50 winning ads</div></div>
+          <div class="ref-row"><div class="ref-key">Concept feedback</div><div class="ref-val">48 hours</div></div>
+          <div class="ref-row"><div class="ref-key">First ad live</div><div class="ref-val">10 days</div></div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-card-header">Live Math Examples</div>
+        <div class="ref-rows">
+          <div class="ref-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase;">Part-Time, 15 ads @ $20k avg</div>
+            <div style="font-size: 13px; color: var(--text);">$300k attributed → <strong style="color: var(--gold);">$9,100–$16,600 / mo</strong></div>
+          </div>
+          <div class="ref-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase;">Full-Time, 25 ads @ $20k avg</div>
+            <div style="font-size: 13px; color: var(--text);">$500k attributed → <strong style="color: var(--gold);">$15,700–$28,200 / mo</strong></div>
+          </div>
+          <div class="ref-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase;">Full-Time, 50 ads @ $24k avg</div>
+            <div style="font-size: 13px; color: var(--text);">$1.2M attributed → <strong style="color: var(--gold);">$33,200–$63,200 / mo</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIPELINE VISUAL -->
+    <div style="margin-bottom: 24px;">
+      <h3 style="margin-bottom: 16px;">Hiring Pipeline</h3>
+      <div class="pipeline-visual">
+        <div class="pipeline-phases">
+
+          <!-- PHASE 1: SOURCING -->
+          <div class="pipeline-phase">
+            <div class="phase-num">Phase 01</div>
+            <div class="phase-bar bar-blue"></div>
+            <div class="phase-name">Sourcing</div>
+            <div class="phase-stages">
+              <div class="phase-stage">Sourced</div>
+              <div class="phase-stage">Contacted</div>
+              <div class="phase-stage">Replied</div>
+            </div>
+          </div>
+
+          <!-- PHASE 2: QUALIFICATION -->
+          <div class="pipeline-phase">
+            <div class="phase-num">Phase 02</div>
+            <div class="phase-bar bar-indigo"></div>
+            <div class="phase-name">Qualification</div>
+            <div class="phase-stages">
+              <div class="phase-stage">Interested</div>
+              <div class="phase-stage">Screen Booked</div>
+              <div class="phase-stage">Screen Done</div>
+            </div>
+          </div>
+
+          <!-- PHASE 3: EVALUATION -->
+          <div class="pipeline-phase">
+            <div class="phase-num">Phase 03</div>
+            <div class="phase-bar bar-yellow"></div>
+            <div class="phase-name">Evaluation</div>
+            <div class="phase-stages">
+              <div class="phase-stage">Portfolio Reviewed</div>
+              <div class="phase-stage">Concept Test Sent</div>
+              <div class="phase-stage">Concept Test Reviewed</div>
+            </div>
+          </div>
+
+          <!-- PHASE 4: TRIAL -->
+          <div class="pipeline-phase">
+            <div class="phase-num">Phase 04</div>
+            <div class="phase-bar bar-orange"></div>
+            <div class="phase-name">Trial</div>
+            <div class="phase-stages">
+              <div class="phase-stage active">Trial Active</div>
+              <div class="phase-stage active">Ad Live</div>
+              <div class="phase-stage active">Winner</div>
+            </div>
+          </div>
+
+          <!-- PHASE 5: SCALE & CONVERT -->
+          <div class="pipeline-phase">
+            <div class="phase-num">Phase 05</div>
+            <div class="phase-bar bar-gold"></div>
+            <div class="phase-name">Scale & Convert</div>
+            <div class="phase-stages">
+              <div class="phase-stage active">Upside Active</div>
+              <div class="phase-stage active">Scale</div>
+              <div class="phase-stage active">FT Conversion</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- EXITS -->
+        <div class="pipeline-bottom">
+          <div class="pipeline-exit">
+            <div class="exit-dot" style="background:var(--yellow);"></div>
+            <div><span style="color:var(--text);font-weight:600;">Bench</span> — Strong candidate, wrong timing. Follow up in 60–90 days.</div>
+          </div>
+          <div class="pipeline-exit">
+            <div class="exit-dot" style="background:#EF4444;"></div>
+            <div><span style="color:var(--text);font-weight:600;">Rejected</span> — Not the right profile. Tag and close.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANDIDATE TAGS -->
+    <div class="ref-card" style="margin-bottom: 0;">
+      <div class="ref-card-header">Candidate Tags</div>
+      <table class="tag-table">
+        <tr><th>Tag</th><th>When to Use</th></tr>
+        <tr><td>FT ready</td><td>Wants to make the move now</td></tr>
+        <tr><td>Part-time open</td><td>Strong, but won't leave current role yet</td></tr>
+        <tr><td>Project-based only</td><td>Won't commit — can still contribute strong concepts</td></tr>
+        <tr><td>Bench / keep warm</td><td>Not now — follow up in 60–90 days</td></tr>
+        <tr><td>Referral source</td><td>Won't join, but knows the right people</td></tr>
+        <tr><td>Too expensive</td><td>Senior and strong — high base ask, keep in pipeline</td></tr>
+        <tr><td>Junior / high potential</td><td>Train and develop over time</td></tr>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Ultima Peak</strong> &nbsp;·&nbsp; Creative Strategist Acquisition Playbook &nbsp;·&nbsp; May 2026
+  </footer>
+
+</div>
+</body>
+</html>
